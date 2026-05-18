@@ -1,0 +1,8 @@
+services:
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: lazuli-plugin-smtp-mailhog
+    ports:
+      - "1025:1025"  # SMTP
+      - "8025:8025"  # HTTP UI + API
+    restart: unless-stopped
