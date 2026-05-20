@@ -1,0 +1,21 @@
+# Minimal pilot for @plugin/smtp. Demonstrates the binding shape;
+# pair with the env vars listed in this plugin's manifest.toml.
+
+registry
+  env
+    group smtp
+      server SMTP_HOST: Text required in production, stage
+      server SMTP_PORT: Integer required in production, stage
+      server SMTP_USERNAME: Secret required in production, stage
+      server SMTP_PASSWORD: Secret required in production, stage
+      # Optional: SMTP_TLS_MODE, SMTP_FROM_DEFAULT
+
+  capabilities
+    notifications transactional
+
+  bindings
+    email_sender: EmailSender
+      adapter @plugin/smtp
+      host env.SMTP_HOST
+      port env.SMTP_PORT
+      auth login env.SMTP_USERNAME env.SMTP_PASSWORD
